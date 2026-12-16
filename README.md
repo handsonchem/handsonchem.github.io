@@ -5,7 +5,7 @@ structure decides its shape, polarity, intermolecular forces, reaction energy an
 acidity. It runs entirely in the browser (no
 backend, no accounts), so it works on school Chromebooks.
 
-**Open it:** https://rahulk462.github.io/HandsOn-Chemistry/
+**Open it:** https://rahulk462.github.io/HandsOn-Chem/
 
 ## Sections
 

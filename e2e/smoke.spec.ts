@@ -2,6 +2,23 @@ import { expect, test, type Page } from '@playwright/test';
 
 // One pass through every section of the lab in a real browser: each page renders,
 // its first prediction can be answered, and nothing logs an error.
+/** Wait until the slide pile has finished gliding and rests exactly on a slide, as a person would before clicking again. */
+async function settled(page: Page) {
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          const el = document.querySelector('.room') as HTMLElement;
+          const a = el.scrollTop;
+          await new Promise((r) => setTimeout(r, 150));
+          const b = el.scrollTop;
+          return a === b && Math.abs(b / el.clientHeight - Math.round(b / el.clientHeight)) < 0.01;
+        }),
+      { timeout: 5000 },
+    )
+    .toBe(true);
+}
+
 function watchErrors(page: Page) {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -86,10 +103,12 @@ test('experiments slideshow: About on top, slides step one at a time, expand ful
   await page.mouse.wheel(0, 120);
   await expect(top).toHaveText('Photoelectron spectroscopy');
   await expect(num).toHaveText('2');
+  await settled(page);
   await page.locator('.pslide.is-top').hover();
   await expect(page.locator('.pslide.is-top svg.scene.run')).toBeVisible();
   await page.getByRole('button', { name: 'Next slide' }).click();
   await expect(top).toHaveText('From Lewis structure to 3D shape');
+  await settled(page);
   await page.getByRole('button', { name: 'Next slide' }).click();
   await expect(top).toHaveText('Intermolecular forces');
   await expect(num).toHaveText('4');
