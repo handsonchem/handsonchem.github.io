@@ -3,7 +3,7 @@ name: Test and deploy
 # Every push and pull request runs the golden-set tests, a production build and
 # browser smoke tests of every page.
 # Pushes to main also publish the build to GitHub Pages:
-#   https://rahulk462.github.io/HandsOn-Chemistry/
+#   https://rahulk462.github.io/HandsOn-Chem/
 # One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
 
 on:

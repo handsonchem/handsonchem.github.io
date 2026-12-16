@@ -111,7 +111,7 @@ export function App() {
           Data: bond enthalpies, ΔH°f, S°, Ka and E° values from the OpenStax Chemistry 2e tables (bond enthalpies are averages, so ΔH estimates are approximate). PES energies are the approximate values used in AP materials. Progress and answers stay in this browser.
         </p>
         <p>
-          <a href="https://github.com/rahulk462/HandsOn-Chemistry">Source on GitHub</a>
+          <a href="https://github.com/rahulk462/HandsOn-Chem">Source on GitHub</a>
         </p>
       </footer>
     </div>

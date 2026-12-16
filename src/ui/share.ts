@@ -3,7 +3,7 @@ import { isKnownElement } from '../engine/elements';
 import { PRESETS } from '../engine/presets';
 import type { BondOrder, MoleculeInput } from '../engine/types';
 
-export const PUBLIC_URL = 'https://rahulk462.github.io/HandsOn-Chemistry/';
+export const PUBLIC_URL = 'https://rahulk462.github.io/HandsOn-Chem/';
 
 type Packed = { n?: string; c: number; a: [string, number, number][]; b: [number, number, number][] };
 
