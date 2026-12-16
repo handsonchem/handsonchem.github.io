@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
 // `base: './'` keeps asset paths relative, so the same build works at
-// https://<user>.github.io/HandsOn-Chem/ and from any other folder.
+// https://handsonchem.github.io/ and from any other folder.
 // `--mode single` inlines everything into one HTML file (used for the shareable artifact copy).
 export default defineConfig(({ mode }) => ({
   base: './',
