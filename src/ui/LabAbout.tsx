@@ -30,6 +30,16 @@ const ABOUT: Record<string, About> = {
       'Move the temperature slider to see when ΔG changes sign.',
     ],
   },
+  equilibrium: {
+    teaches: 'The equilibrium constant K, the reaction quotient Q, ICE tables, Kp and Kc, and Le Chatelier’s principle (Unit 7).',
+    steps: [
+      'Pick a reaction. The cards show Kc, Kp and whether the forward reaction is endo- or exothermic.',
+      'Type starting concentrations, or press Products only, then predict which way the mixture shifts by comparing Q with K.',
+      'Read the ICE table: the Change row comes from the coefficients, and the Equilibrium row is solved exactly. Check the “x is small” shortcut when it appears.',
+      'In the sandbox, add or remove a substance, change the volume or temperature, or add argon or a catalyst, and watch the graph settle back to Q = K.',
+      'Answer the four Le Chatelier checks.',
+    ],
+  },
   acids: {
     teaches: 'Acid strength from conjugate-base stability, Ka and pH with an ICE table, buffers, and titration curves (Units 7 and 8).',
     steps: [

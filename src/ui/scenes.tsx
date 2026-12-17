@@ -343,6 +343,78 @@ export function EnergyScene({ run }: SceneProps) {
   );
 }
 
+/* Unit 7: N₂O₄ ⇌ 2NO₂. Molecules split and rejoin; both curves level off where Q = K, then a stress makes them shift. */
+export function EquilibriumScene({ run }: SceneProps) {
+  const rnd = seeded(11);
+  const BROWN = COPPER;
+  const dimers = [
+    { x: 90, y: 110 },
+    { x: 250, y: 290 },
+    { x: 170, y: 200 },
+    { x: 300, y: 120 },
+    { x: 80, y: 270 },
+  ].map((p, i) => ({ ...p, split: i < 3, d: 0.8 + i * 0.5, dx: (rnd() - 0.5) * 50, dy: (rnd() - 0.5) * 50, t: 1.1 + rnd() }));
+  const X = (u: number) => 420 + u * 156;
+  const Y = (c: number) => 310 - c * 230;
+  const curve = (f: (u: number) => number) =>
+    Array.from({ length: 61 }, (_, i) => {
+      const u = i / 60;
+      return `${i ? 'L' : 'M'}${X(u).toFixed(1)} ${Y(f(u)).toFixed(1)}`;
+    }).join(' ');
+  const kick = 0.62;
+  // Stoichiometric: N₂O₄ falls by half as much as NO₂ rises, and both return to Q = K after the NO₂ is added.
+  const a = (u: number) => (u < kick ? 0.36 + 0.36 * Math.exp(-u * 9) : 0.4 - 0.04 * Math.exp(-(u - kick) * 14));
+  const b = (u: number) => (u < kick ? 0.72 * (1 - Math.exp(-u * 9)) : 0.76 + 0.08 * Math.exp(-(u - kick) * 14));
+  return (
+    <Frame run={run} label="Pale N₂O₄ molecules split into brown NO₂ and some rejoin. On the graph both concentrations level off at equilibrium, where Q equals K; when NO₂ is added, the mixture shifts back.">
+      <rect x={30} y={44} width={340} height={300} rx={12} fill="#181c23" stroke={RULE} strokeWidth={1.5} />
+      {dimers.map((p, i) => (
+        <g key={i} className="drift" style={{ '--dx': `${p.dx}px`, '--dy': `${p.dy}px`, '--t': `${p.t}s` } as CSSProperties}>
+          {p.split ? (
+            <>
+              <g className="a-gone" style={at(p.d)} opacity={0}>
+                <circle cx={p.x} cy={p.y} r={9} fill={BLUE} />
+                <circle cx={p.x + 15} cy={p.y} r={9} fill={BLUE} />
+              </g>
+              <g className="a-move" style={at(p.d, { '--dx': '15px', '--dy': '0px', '--t': '0.6s' })}>
+                <circle cx={p.x - 10} cy={p.y - 12} r={9} fill={BROWN} />
+                <circle cx={p.x + 26} cy={p.y + 12} r={9} fill={BROWN} />
+              </g>
+            </>
+          ) : (
+            <>
+              <circle cx={p.x} cy={p.y} r={9} fill={BLUE} />
+              <circle cx={p.x + 15} cy={p.y} r={9} fill={BLUE} />
+            </>
+          )}
+        </g>
+      ))}
+      <text x={200} y={70} className="sl" fill={INK}>
+        N₂O₄ ⇌ 2NO₂
+      </text>
+      <path d="M420 66 V310 H584" stroke={MUTED} strokeWidth={1.5} fill="none" />
+      <path className="a-draw" style={at(0.4, { '--t': '4.2s' })} pathLength={1} d={curve(a)} stroke={BLUE} strokeWidth={3} fill="none" />
+      <path className="a-draw" style={at(0.4, { '--t': '4.2s' })} pathLength={1} d={curve(b)} stroke={BROWN} strokeWidth={3} fill="none" />
+      <line className="a-fade" style={at(3)} x1={X(kick)} x2={X(kick)} y1={66} y2={310} stroke={MUTED} strokeDasharray="4 5" />
+      <text className="a-fade sl small" style={at(2.1)} x={X(0.3)} y={Y(0.72) - 18} fill={YELLOW}>
+        Q = K
+      </text>
+      <text className="a-fade sl small" style={at(3.1)} x={X(kick) + 6} y={86} fill={MUTED} textAnchor="start">
+        add NO₂
+      </text>
+      <text x={432} y={58} className="sl small" fill={BLUE} textAnchor="start">
+        [N₂O₄]
+      </text>
+      <text x={576} y={58} className="sl small" fill={BROWN} textAnchor="end">
+        [NO₂]
+      </text>
+      <text x={500} y={334} className="sl small" fill={MUTED}>
+        time
+      </text>
+    </Frame>
+  );
+}
+
 /* Units 7 and 8: NaOH drips into acetic acid; the curve climbs to the equivalence jump. */
 function titrationPH(v: number) {
   const pKa = 4.74;
