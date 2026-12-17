@@ -14,6 +14,7 @@ backend, no accounts), so it works on school Chromebooks.
 | Build | 2 | Draw Lewis structures, see VSEPR shapes in 3D, polarity, resonance; remove an H⁺; check a structure against RDKit |
 | Forces | 3 | Compare two substances, see H-bonds and dipole alignment in 3D, rank boiling points |
 | Energy | 6, 9 | Balance a reaction, watch bonds break then form, ΔH from bond enthalpies vs ΔH°f, ΔS sign, ΔG with a temperature slider |
+| Equilibrium | 7 | Q vs K direction, exact ICE tables for five gas equilibria (with the small-x check), Kc and Kp, a Le Chatelier sandbox (add/remove, volume, temperature, argon, catalyst) graphed over time |
 | Acids | 7, 8 | Conjugate-base charge view, the four acid-strength factors, Ka/pH ICE table, buffer beaker with Q vs K, titration curve linked to particles |
 | Cells | 9 | Galvanic cell builder with E°cell, ΔG°, K and animated electron and ion flow |
 | PES | 1 | Photoelectron spectra for H–Ca, compare two elements, mystery spectra |
@@ -91,6 +92,12 @@ Reference data lives in `src/data/`: `elements.json`, `bondEnthalpies.json`
 publishes `main` to GitHub Pages. One-time setup in the repository:
 **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
+The site never goes down for an update: a new version is only published after the
+unit tests, the build and the browser tests all pass, and GitHub Pages swaps the
+whole site at once. If any step fails, the previous version stays live. A deploy
+that has started on `main` is never cancelled by a later push; the later push
+queues behind it.
+
 ## Modelling notes
 
 - Bonds with ΔEN of 0.35 or less (C–H is 0.35) count as nonpolar covalent, so
@@ -106,6 +113,11 @@ publishes `main` to GitHub Pages. One-time setup in the repository:
   at −800 kJ against −802.5 kJ tabulated. NH₃ formation comes out at about
   −109 kJ against −91.8 kJ (about 19% off) because average N–H and N≡N values do
   not fit NH₃ exactly. The app shows both numbers and says why they differ.
+- Equilibrium K values are the usual textbook Kc values at the temperature shown;
+  heating or cooling in the sandbox moves K with the van 't Hoff equation, assuming
+  ΔH° stays constant. The sandbox's approach to equilibrium is drawn as a smooth
+  exponential in the reaction extent, so the curves always keep the stoichiometry;
+  it shows direction and end point, not a real rate law.
 - The Build tab's RDKit check downloads RDKit (about 7 MB) from jsDelivr the first
   time it is pressed, so it needs internet access; everything else works offline.
 

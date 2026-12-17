@@ -90,12 +90,36 @@ test('PES, kinetics and lessons render', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('equilibrium: ICE table solves N₂O₄ ⇌ 2NO₂ and Le Chatelier stresses shift it', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('./#equilibrium');
+  await expect(page.locator('.lab-about summary')).toContainText('Le Chatelier');
+  await page.getByRole('button', { name: 'Forward, making products' }).click();
+  await expect(page.locator('.qcard .answer').first()).toContainText('Correct');
+  const eqRow = page.locator('table.eq-ice tbody tr').nth(2);
+  await expect(eqRow.locator('td b').nth(0)).toHaveText('0.04');
+  await expect(eqRow.locator('td b').nth(1)).toHaveText('0.12');
+  await page.getByRole('button', { name: 'Products only' }).click();
+  await page.getByRole('button', { name: 'In reverse, making reactants' }).click();
+  await expect(page.locator('.qcard .answer').first()).toContainText('Correct');
+  await expect(page.locator('.eq-state')).toContainText('settled', { timeout: 20000 });
+  await page.getByRole('button', { name: 'Halve volume' }).click();
+  await expect(page.locator('.eq-log li').first()).toContainText('Q > K');
+  await page.getByRole('button', { name: 'Heat +50 K' }).click();
+  await expect(page.locator('.eq-log li').first()).toContainText('K rises');
+  await page.getByLabel('Reaction').selectOption('hi');
+  await expect(page.locator('.eq-state')).toContainText('settled', { timeout: 20000 });
+  await page.getByRole('button', { name: 'Halve volume' }).click();
+  await expect(page.locator('.eq-log li').first()).toContainText('no shift');
+  expect(errors).toEqual([]);
+});
+
 test('experiments slideshow: About on top, slides step one at a time, expand full screen, open an experiment', async ({ page }) => {
   const errors = watchErrors(page);
   const top = page.locator('.pslide.is-top h2');
   const num = page.locator('.pile-foot p b');
   await page.goto('./');
-  await expect(page.locator('.pslide')).toHaveCount(9);
+  await expect(page.locator('.pslide')).toHaveCount(10);
   await expect(page.locator('.tabs')).toHaveCount(0);
   await expect(top).toHaveText('About Molecule Lab');
   await expect(num).toHaveText('1');

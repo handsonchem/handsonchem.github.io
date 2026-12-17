@@ -17,9 +17,11 @@ permissions:
   pages: write
   id-token: write
 
+# A newer push to a pull request replaces its older run, but a run on main is never
+# cancelled half way through a deploy: the next one waits for it.
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:

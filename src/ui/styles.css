@@ -381,6 +381,16 @@ table.ice thead th { color: var(--muted); font-weight: 700; }
 .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
 .log { margin: 8px 0; padding-left: 18px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
+
+/* equilibrium */
+.pick-row input.num { min-height: 40px; width: 8.5em; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 16px; font-variant-numeric: tabular-nums; }
+.pick-row .seg-row { margin: 0; }
+table.eq-ice td .expr { display: block; color: var(--muted); font-size: 13px; }
+table.eq-ice td b { font-size: 18px; }
+.eq-stress { margin: 0 0 12px; }
+.eq-state .eq-c { display: inline-block; margin-right: 14px; white-space: nowrap; }
+.eq-log li.latest { color: var(--ink); }
+
 /* cells */
 .cell-fig { display: block; width: 100%; max-width: 760px; margin: 10px auto; }
 .cell-fig .glass { fill: none; stroke: var(--muted); stroke-width: 3; }

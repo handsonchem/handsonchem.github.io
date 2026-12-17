@@ -42,6 +42,15 @@ export const LESSONS: Lesson[] = [
     ],
   },
   {
+    unit: 'Unit 7',
+    title: 'Equilibrium',
+    steps: [
+      { text: 'Start N₂O₄ ⇌ 2NO₂ from products only: compare Q with K and predict the shift.', href: '#equilibrium', module: 'equilibrium' },
+      { text: 'Solve the N₂ + O₂ ⇌ 2NO ICE table and check whether “x is small” holds.', href: '#equilibrium' },
+      { text: 'In the sandbox, halve the volume for N₂O₄ and then for H₂ + I₂. Why does only one shift?', href: '#equilibrium' },
+    ],
+  },
+  {
     unit: 'Unit 8',
     title: 'Acids and bases',
     steps: [
@@ -98,6 +107,19 @@ export const FRQS: Frq[] = [
       '(c) One mole of gas becomes two moles of gas, so there are more possible arrangements (microstates): ΔS° > 0.',
     ],
     href: '#reactions',
+  },
+  {
+    id: 'frq-equilibrium',
+    unit: 'Unit 7',
+    prompt: 'At 100 °C, N₂O₄(g) ⇌ 2NO₂(g) has Kc = 0.36. A flask starts with 0.100 M N₂O₄ and no NO₂.',
+    parts: ['(a) Write the expression for Kc.', '(b) Calculate the equilibrium concentrations of N₂O₄ and NO₂.', '(c) The flask is compressed to half its volume. Predict the direction of the shift and justify it by comparing Q with K.', '(d) The forward reaction is endothermic. How does K change if the temperature is raised?'],
+    model: [
+      '(a) Kc = [NO₂]² / [N₂O₄].',
+      '(b) ICE: [N₂O₄] = 0.100 − x, [NO₂] = 2x. 4x² / (0.100 − x) = 0.36, so 4x² + 0.36x − 0.036 = 0 and x = 0.060 M. [N₂O₄] = 0.040 M, [NO₂] = 0.120 M. (x is 60% of 0.100, so the small-x shortcut cannot be used.)',
+      '(c) Halving V doubles both concentrations: Q = (2 × 0.120)² / (2 × 0.040) = 0.72 > K. The reaction shifts left, toward N₂O₄, the side with fewer moles of gas.',
+      '(d) Heat acts as a reactant, so raising T shifts the equilibrium right and K increases.',
+    ],
+    href: '#equilibrium',
   },
   {
     id: 'frq-acid',

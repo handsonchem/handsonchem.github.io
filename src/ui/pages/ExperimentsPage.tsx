@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType, type CSSProperties } from 'react';
 import { flushSync } from 'react-dom';
-import { AcidsScene, BuildScene, CellsScene, EnergyScene, ForcesScene, KineticsScene, LessonsScene, PesScene, type SceneProps } from '../scenes';
+import { AcidsScene, BuildScene, CellsScene, EnergyScene, EquilibriumScene, ForcesScene, KineticsScene, LessonsScene, PesScene, type SceneProps } from '../scenes';
 import '../slides.css';
 
 type Slide = { id: string; open: string; unit: string; title: string; text: string; Scene: ComponentType<SceneProps>; cycle: number };
@@ -51,6 +51,15 @@ const SLIDES: Slide[] = [
     text: 'Balance a reaction, pay the energy to break every reactant bond, then get it back as product bonds form. What is left over is ΔH.',
     Scene: EnergyScene,
     cycle: 5400,
+  },
+  {
+    id: 'equilibrium',
+    open: 'Open Equilibrium',
+    unit: 'Unit 7',
+    title: 'Equilibrium and ICE tables',
+    text: 'Compare Q with K to predict the shift, solve the ICE table exactly, then stress the mixture and watch Le Chatelier push it back to K.',
+    Scene: EquilibriumScene,
+    cycle: 5600,
   },
   {
     id: 'acids',

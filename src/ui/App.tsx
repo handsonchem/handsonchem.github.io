@@ -11,12 +11,14 @@ const AcidsPage = lazy(() => import('./pages/AcidsPage').then((m) => ({ default:
 const CellsPage = lazy(() => import('./pages/CellsPage').then((m) => ({ default: m.CellsPage })));
 const PesPage = lazy(() => import('./pages/PesPage').then((m) => ({ default: m.PesPage })));
 const KineticsPage = lazy(() => import('./pages/KineticsPage').then((m) => ({ default: m.KineticsPage })));
+const EquilibriumPage = lazy(() => import('./pages/EquilibriumPage').then((m) => ({ default: m.EquilibriumPage })));
 const ChallengesPage = lazy(() => import('./pages/ChallengesPage').then((m) => ({ default: m.ChallengesPage })));
 
 export const TABS = [
   { id: 'build', label: 'Build', unit: 'Unit 2' },
   { id: 'forces', label: 'Forces', unit: 'Unit 3' },
   { id: 'reactions', label: 'Energy', unit: 'Units 6, 9' },
+  { id: 'equilibrium', label: 'Equilibrium', unit: 'Unit 7' },
   { id: 'acids', label: 'Acids', unit: 'Units 7, 8' },
   { id: 'cells', label: 'Cells', unit: 'Unit 9' },
   { id: 'pes', label: 'PES', unit: 'Unit 1' },
@@ -95,6 +97,7 @@ export function App() {
         <Suspense fallback={<p className="loading">Loading…</p>}>
           {tab === 'forces' && <ForcesPage />}
           {tab === 'reactions' && <ReactionsPage />}
+          {tab === 'equilibrium' && <EquilibriumPage />}
           {tab === 'acids' && <AcidsPage />}
           {tab === 'cells' && <CellsPage />}
           {tab === 'pes' && <PesPage />}
